@@ -210,10 +210,11 @@ namespace Round
 		if(IsStarted()) {
 			for(int i = 0; i < connPlayers.size(); i++) SetPlayerRole(connPlayers[i], null);
 			
-			for(int i = 0; i < MAX_OBJECTS; i++) {
-				if(world.GetObject(i) != NULL) world.GetObject(i).Remove();
+			for(auto it = Object::Iterator(); it != NULL; it++)
+			{
+				it.Get().Remove();
 			}
-			
+
 			Lobby::Load();
 		}
 	}
@@ -365,7 +366,7 @@ namespace Round
 				EndRoundGUI[0] = graphics.CreateText(NULL, 8, "本局游戏已结束", 0.5, 0.15, true);
 				if(categoryWon > 0) {
 					Category@ wonCategory = Roles::GetCategory(categoryWon);
-					EndRoundGUI[1] = graphics.CreateText(NULL, 8, wonCategory.color.GetFormat() + wonCategory.name + (wonCategory.identifier == Categories::CATEGORY_STALEMATE ? "" : " &r[]获胜"), 0.5, 0.2, true);
+					EndRoundGUI[1] = graphics.CreateText(NULL, 8, wonCategory.color.GetFormat() + wonCategory.name + (wonCategory.name == "Stalemate" ? "" : " &r[]获胜！"), 0.5, 0.2, true);
 				}
 				
 				SetTimer(70);
@@ -486,10 +487,10 @@ namespace Round
 	void SpawnItems()
 	{
 		array<Items>@ items = array<Items>();
-		for(int i = 1; i <= MAX_ITEMS; i++) {
-			if(world.GetItem(i) != NULL) items.push_back(world.GetItem(i));
+		for(auto it = Items::Iterator(); it != NULL; it++) {
+			items.push_back(it.Get());
 		}
-		
+
 		// LCZ
 		
 		bool has914 = (world.GetRoomByIdentifier(r_cont1_914) != NULL);

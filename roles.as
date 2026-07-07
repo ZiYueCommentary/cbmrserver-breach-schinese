@@ -131,6 +131,11 @@ class Role
 		countOnRound = cnt;
 	}
 	
+	void AddPostEffect(string shader)
+	{
+		postEffects.push_back(shader);
+	}
+	
 	void AddIdleSound(string sound)
 	{
 		idleSounds.push_back(sound);
@@ -178,6 +183,7 @@ class Role
 	string deadAnnouncement;
 	array<string> idleSounds;
 	float idleSoundTime;
+	array<string> postEffects;
 }
 
 class Category
@@ -247,22 +253,22 @@ namespace Roles
 		
 		Role@ ClassD = Role(ROLE_CLASS_D, "D 级人员", CATEGORY_INMATE, PlayerModel(CLASS_D_MODEL), Color(212,113,0), "逃离设施，寻找救兵。不要相信任何人。",
 		{
-			Spawnpoint(vector3(-2874.0, 470, 9366.3), 0.0, -90.0, cont1_173),
-			Spawnpoint(vector3(-2874.0, 470, 8839.3), 0.0, -90.0, cont1_173),
-			Spawnpoint(vector3(-2874.0, 470, 8333.9), 0.0, -90.0, cont1_173),
-			Spawnpoint(vector3(-2874.0, 470, 7817.3), 0.0, -90.0, cont1_173),
-			Spawnpoint(vector3(-2874.0, 470, 7312.3), 0.0, -90.0, cont1_173),
-			Spawnpoint(vector3(-2874.0, 470, 6043.3), 0.0, -90.0, cont1_173),
-			Spawnpoint(vector3(-2874.0, 470, 5516.3), 0.0, -90.0, cont1_173),
-			Spawnpoint(vector3(-2874.0, 470, 5011.1), 0.0, -90.0, cont1_173),
-			Spawnpoint(vector3(-1534.0, 470, 9366.3), 0.0, 90.0, cont1_173),
-			Spawnpoint(vector3(-1534.0, 470, 8839.3), 0.0, 90.0, cont1_173),
-			Spawnpoint(vector3(-1534.0, 470, 8333.9), 0.0, 90.0, cont1_173),
-			Spawnpoint(vector3(-1534.0, 470, 7817.3), 0.0, 90.0, cont1_173),
-			Spawnpoint(vector3(-1534.0, 470, 7312.3), 0.0, 90.0, cont1_173),
-			Spawnpoint(vector3(-1534.0, 470, 6043.3), 0.0, 90.0, cont1_173),
-			Spawnpoint(vector3(-1534.0, 470, 5516.3), 0.0, 90.0, cont1_173),
-			Spawnpoint(vector3(-1534.0, 470, 5011.1), 0.0, 90.0, cont1_173)
+			Spawnpoint(vector3(-2874.0 - 2432.0, 470, 9366.3), 0.0, -90.0, cont1_173),
+			Spawnpoint(vector3(-2874.0 - 2432.0, 470, 8839.3), 0.0, -90.0, cont1_173),
+			Spawnpoint(vector3(-2874.0 - 2432.0, 470, 8333.9), 0.0, -90.0, cont1_173),
+			Spawnpoint(vector3(-2874.0 - 2432.0, 470, 7817.3), 0.0, -90.0, cont1_173),
+			Spawnpoint(vector3(-2874.0 - 2432.0, 470, 7312.3), 0.0, -90.0, cont1_173),
+			Spawnpoint(vector3(-2874.0 - 2432.0, 470, 6043.3), 0.0, -90.0, cont1_173),
+			Spawnpoint(vector3(-2874.0 - 2432.0, 470, 5516.3), 0.0, -90.0, cont1_173),
+			Spawnpoint(vector3(-2874.0 - 2432.0, 470, 5011.1), 0.0, -90.0, cont1_173),
+			Spawnpoint(vector3(-1534.0 - 2432.0, 470, 9366.3), 0.0, 90.0, cont1_173),
+			Spawnpoint(vector3(-1534.0 - 2432.0, 470, 8839.3), 0.0, 90.0, cont1_173),
+			Spawnpoint(vector3(-1534.0 - 2432.0, 470, 8333.9), 0.0, 90.0, cont1_173),
+			Spawnpoint(vector3(-1534.0 - 2432.0, 470, 7817.3), 0.0, 90.0, cont1_173),
+			Spawnpoint(vector3(-1534.0 - 2432.0, 470, 7312.3), 0.0, 90.0, cont1_173),
+			Spawnpoint(vector3(-1534.0 - 2432.0, 470, 6043.3), 0.0, 90.0, cont1_173),
+			Spawnpoint(vector3(-1534.0 - 2432.0, 470, 5516.3), 0.0, 90.0, cont1_173),
+			Spawnpoint(vector3(-1534.0 - 2432.0, 470, 5011.1), 0.0, 90.0, cont1_173)
 		});
 
 		Role@ Janitor = Role(ROLE_JANITOR, "清洁工", CATEGORY_STAFF, PlayerModel(CLASS_D_MODEL, {JANITOR_TEXTURE}), Color(150,113,0), "逃离设施，寻找救兵。不要相信任何人。",
@@ -307,9 +313,9 @@ namespace Roles
 			Spawnpoint(vector3(frand(-478.0, 478), 78, -333.0), 0.0, 0.0, gate_b_entrance),
 			Spawnpoint(vector3(frand(-478.0, 478), 78, -333.0), 0.0, 0.0, gate_b_entrance),
 			Spawnpoint(vector3(frand(-478.0, 478), 78, -333.0), 0.0, 0.0, gate_b_entrance)
-		}, {"P90", "Five-Seven", "Level 4 Key Card", "Radio Transceiver", "Compact First Aid Kit;Ballistic Helmet;Ballistic Vest;Handcuffs"});
+		}, {"P90", "Five-Seven", "Level 4 Key Card", "Radio Transceiver", "M9", "M69", "Compact First Aid Kit;Ballistic Helmet;Ballistic Vest;Handcuffs"});
 
-		Role@ MTF = Role(ROLE_MTF, "机动特遣队 新兵", CATEGORY_SECURITY, PlayerModel(MTF_MODEL, {MTF_TEXTURE}), Color(20, 20, 200), "寻找并保护科学家。逮捕或击毙 D 级人员。",
+		Role@ MTF = Role(ROLE_MTF, "机动特遣队", CATEGORY_SECURITY, PlayerModel(MTF_MODEL, {MTF_TEXTURE}), Color(20, 20, 200), "寻找并保护科学家。逮捕或击毙 D 级人员。",
 		{ 
 			Spawnpoint(vector3(frand(4000.0, 4800.0), 50, frand(-5300.0, -4600.0)), 0.0, 0.0, gate_b),
 			Spawnpoint(vector3(frand(4000.0, 4800.0), 50, frand(-5300.0, -4600.0)), 0.0, 0.0, gate_b),
@@ -331,7 +337,7 @@ namespace Roles
 			Spawnpoint(vector3(frand(9300.0, 10000.0), 50, frand(-5300.0, -4600.0)), 0.0, 0.0, gate_a_b),
 			Spawnpoint(vector3(frand(9300.0, 10000.0), 50, frand(-5300.0, -4600.0)), 0.0, 0.0, gate_a_b),
 			Spawnpoint(vector3(frand(9300.0, 10000.0), 50, frand(-5300.0, -4600.0)), 0.0, 0.0, gate_a_b)
-		}, {"P90", "Five-Seven", "Level 4 Key Card", "Radio Transceiver", "Compact First Aid Kit;Ballistic Helmet;Ballistic Vest;Handcuffs;Ammo crate"});
+		}, {"P90", "Five-Seven", "Level 4 Key Card", "Radio Transceiver", "M9", "M69", "Compact First Aid Kit;Ballistic Helmet;Ballistic Vest;Handcuffs;Ammo crate"});
 		
 		Role@ MTFMed = Role(ROLE_MTF_MEDIC, "机动特遣队 医疗兵", CATEGORY_SECURITY, PlayerModel(MTF_MODEL, {MTF_MEDIC_TEXTURE}), Color(20, 20, 200), "寻找并保护科学家。逮捕或击毙 D 级人员。",
 		{ 
@@ -355,7 +361,7 @@ namespace Roles
 			Spawnpoint(vector3(frand(9300.0, 10000.0), 50, frand(-5300.0, -4600.0)), 0.0, 0.0, gate_a_b),
 			Spawnpoint(vector3(frand(9300.0, 10000.0), 50, frand(-5300.0, -4600.0)), 0.0, 0.0, gate_a_b),
 			Spawnpoint(vector3(frand(9300.0, 10000.0), 50, frand(-5300.0, -4600.0)), 0.0, 0.0, gate_a_b)
-		}, {"MP7", "Five-Seven", "Level 4 Key Card", "Radio Transceiver", "Ballistic Helmet;Ballistic Vest;Compact First Aid Kit;Compact First Aid Kit;Compact First Aid Kit;Compact First Aid Kit;Compact First Aid Kit;Ammo crate"});
+		}, {"MP7", "Five-Seven", "Level 4 Key Card", "Radio Transceiver", "M9", "M69", "Ballistic Helmet;Ballistic Vest;Compact First Aid Kit;Compact First Aid Kit;Compact First Aid Kit;Compact First Aid Kit;Compact First Aid Kit;Ammo crate"});
 		
 		Role@ MTFSer = Role(ROLE_MTF_SERGEANT, "机动特遣队 中士", CATEGORY_SECURITY, PlayerModel(MTF_MODEL, {MTF_SERGEANT_TEXTURE}), Color(20, 20, 200), "寻找并保护科学家。逮捕或击毙 D 级人员。指挥你的下属。",
 		{ 
@@ -379,7 +385,7 @@ namespace Roles
 			Spawnpoint(vector3(frand(9300.0, 10000.0), 50, frand(-5300.0, -4600.0)), 0.0, 0.0, gate_a_b),
 			Spawnpoint(vector3(frand(9300.0, 10000.0), 50, frand(-5300.0, -4600.0)), 0.0, 0.0, gate_a_b),
 			Spawnpoint(vector3(frand(9300.0, 10000.0), 50, frand(-5300.0, -4600.0)), 0.0, 0.0, gate_a_b)
-		}, {"M4A1", "Five-Seven", "Level 5 Key Card", "Radio Transceiver", "Compact First Aid Kit;Ballistic Helmet;Heavy Ballistic Vest;Handcuffs;Ammo crate;Night Vision Goggles;9V Battery"});
+		}, {"AK-74", "Five-Seven", "Level 5 Key Card", "Radio Transceiver", "M9", "M69", "Compact First Aid Kit;Ballistic Helmet;Heavy Ballistic Vest;Handcuffs;Ammo crate;Night Vision Goggles;9V Battery"});
 		
 		Role@ MTFCom = Role(ROLE_MTF_COMMANDER, "机动特遣队 队长", CATEGORY_SECURITY, PlayerModel(MTF_MODEL, {MTF_COMMANDER_TEXTURE}), Color(20, 20, 200), "寻找并保护科学家。逮捕或击毙 D 级人员。指挥你的下属。",
 		{ 
@@ -403,9 +409,9 @@ namespace Roles
 			Spawnpoint(vector3(frand(9300.0, 10000.0), 50, frand(-5300.0, -4600.0)), 0.0, 0.0, gate_a_b),
 			Spawnpoint(vector3(frand(9300.0, 10000.0), 50, frand(-5300.0, -4600.0)), 0.0, 0.0, gate_a_b),
 			Spawnpoint(vector3(frand(9300.0, 10000.0), 50, frand(-5300.0, -4600.0)), 0.0, 0.0, gate_a_b)
-		}, {"M4A1", "Five-Seven", "Key Card Omni", "Radio Transceiver", "Compact First Aid Kit;Ballistic Helmet;Heavy Ballistic Vest;Handcuffs;Ammo crate;Night Vision Goggles;9V Battery"});
+		}, {"M4A1", "Five-Seven", "Key Card Omni", "Radio Transceiver", "M9", "M69", "EMP", "Compact First Aid Kit;Ballistic Helmet;Heavy Ballistic Vest;Handcuffs;Ammo crate;Night Vision Goggles;9V Battery"});
 		
-		Role@ Chaos = Role(ROLE_CHAOS, "混沌分裂者 新兵", CATEGORY_INMATE, PlayerModel(CHAOS_MODEL), Color(26, 64, 1), "寻找并保护 D 级人员。逮捕或击毙研究人员。",
+		Role@ Chaos = Role(ROLE_CHAOS, "混沌分裂者", CATEGORY_INMATE, PlayerModel(CHAOS_MODEL), Color(26, 64, 1), "寻找并保护 D 级人员。逮捕或击毙研究人员。",
 		{ 
 			Spawnpoint(vector3(frand(-4000.0, -4500.0), -1185, frand(6300.0, 5300.0)), 0.0, -90.0, gate_a),
 			Spawnpoint(vector3(frand(-4000.0, -4500.0), -1185, frand(6300.0, 5300.0)), 0.0, -90.0, gate_a),
@@ -423,7 +429,7 @@ namespace Roles
 			Spawnpoint(vector3(frand(-4000.0, -4500.0), 78, frand(10400.0, 11200.0)), 0.0, 180.0, gate_a_b),
 			Spawnpoint(vector3(frand(-4000.0, -4500.0), 78, frand(10400.0, 11200.0)), 0.0, 180.0, gate_a_b),
 			Spawnpoint(vector3(frand(-4000.0, -4500.0), 78, frand(10400.0, 11200.0)), 0.0, 180.0, gate_a_b)
-		}, {"G36", "Glock", "Hacking Device", "Radio Transceiver", "Compact First Aid Kit;Ballistic Helmet;Ballistic Vest;Handcuffs;Ammo crate"});
+		}, {"G36", "Glock", "Hacking Device", "Radio Transceiver", "M9", "M69", "Compact First Aid Kit;Ballistic Helmet;Ballistic Vest;Handcuffs;Ammo crate"});
 		
 		Role@ ChaosMed = Role(ROLE_CHAOS_MEDIC, "混沌分裂者 医疗兵", CATEGORY_INMATE, PlayerModel(CHAOS_MODEL), Color(26, 64, 1), "寻找并保护 D 级人员。逮捕或击毙研究人员。治疗你的队友。",
 		{ 
@@ -443,9 +449,9 @@ namespace Roles
 			Spawnpoint(vector3(frand(-4000.0, -4500.0), 78, frand(10400.0, 11200.0)), 0.0, 180.0, gate_a_b),
 			Spawnpoint(vector3(frand(-4000.0, -4500.0), 78, frand(10400.0, 11200.0)), 0.0, 180.0, gate_a_b),
 			Spawnpoint(vector3(frand(-4000.0, -4500.0), 78, frand(10400.0, 11200.0)), 0.0, 180.0, gate_a_b)
-		}, {"MP5", "Glock", "Hacking Device", "Radio Transceiver", "Ballistic Helmet;Heavy Ballistic Vest;Compact First Aid Kit;Compact First Aid Kit;Compact First Aid Kit;Compact First Aid Kit;Ammo crate"});
+		}, {"MP5", "Glock", "Hacking Device", "Radio Transceiver", "M9", "M69", "Ballistic Helmet;Heavy Ballistic Vest;Compact First Aid Kit;Compact First Aid Kit;Compact First Aid Kit;Compact First Aid Kit;Ammo crate"});
 		
-		Role@ ChaosSer = Role(ROLE_CHAOS_GRENADER, "混沌分裂者 枪手", CATEGORY_INMATE, PlayerModel(CHAOS_MODEL), Color(26, 64, 1), "寻找并保护 D 级人员。逮捕或击毙研究人员。",
+		Role@ ChaosSer = Role(ROLE_CHAOS_GUNNER, "混沌分裂者 枪手", CATEGORY_INMATE, PlayerModel(CHAOS_MODEL), Color(26, 64, 1), "寻找并保护 D 级人员。逮捕或击毙研究人员。",
 		{ 
 			Spawnpoint(vector3(frand(-4000.0, -4500.0), -1185, frand(6300.0, 5300.0)), 0.0, -90.0, gate_a),
 			Spawnpoint(vector3(frand(-4000.0, -4500.0), -1185, frand(6300.0, 5300.0)), 0.0, -90.0, gate_a),
@@ -463,9 +469,9 @@ namespace Roles
 			Spawnpoint(vector3(frand(-4000.0, -4500.0), 78, frand(10400.0, 11200.0)), 0.0, 180.0, gate_a_b),
 			Spawnpoint(vector3(frand(-4000.0, -4500.0), 78, frand(10400.0, 11200.0)), 0.0, 180.0, gate_a_b),
 			Spawnpoint(vector3(frand(-4000.0, -4500.0), 78, frand(10400.0, 11200.0)), 0.0, 180.0, gate_a_b)
-		}, {"M60", "Glock", "Hacking Device", "Radio Transceiver", "Compact First Aid Kit;Heavy Ballistic Helmet;Heavy Ballistic Vest;Handcuffs;Ammo crate"});
+		}, {"M60", "Glock", "Hacking Device", "Radio Transceiver", "M9", "M69", "Compact First Aid Kit;Heavy Ballistic Helmet;Heavy Ballistic Vest;Handcuffs;Ammo crate"});
 		
-		Role@ ChaosGren = Role(ROLE_CHAOS_GUNNER, "混沌分裂者 爆破手", CATEGORY_INMATE, PlayerModel(CHAOS_MODEL, {CHAOS_EMISSIVE_TEXTURE}), Color(26, 64, 1), "Find and save Class D. Arrest or neutralize research staff.",
+		Role@ ChaosGren = Role(ROLE_CHAOS_GRENADER, "混沌分裂者 爆破手", CATEGORY_INMATE, PlayerModel(CHAOS_MODEL, {CHAOS_EMISSIVE_TEXTURE}), Color(26, 64, 1), "寻找并保护 D 级人员。逮捕或击毙研究人员。",
 		{ 
 			Spawnpoint(vector3(frand(-4000.0, -4500.0), -1185, frand(6300.0, 5300.0)), 0.0, -90.0, gate_a),
 			Spawnpoint(vector3(frand(-4000.0, -4500.0), -1185, frand(6300.0, 5300.0)), 0.0, -90.0, gate_a),
@@ -483,8 +489,8 @@ namespace Roles
 			Spawnpoint(vector3(frand(-4000.0, -4500.0), 78, frand(10400.0, 11200.0)), 0.0, 180.0, gate_a_b),
 			Spawnpoint(vector3(frand(-4000.0, -4500.0), 78, frand(10400.0, 11200.0)), 0.0, 180.0, gate_a_b),
 			Spawnpoint(vector3(frand(-4000.0, -4500.0), 78, frand(10400.0, 11200.0)), 0.0, 180.0, gate_a_b)
-		}, {"RPG-7", "Glock", "Hacking Device", "Radio Transceiver", "Compact First Aid Kit;Heavy Ballistic Helmet;Heavy Ballistic Vest;Handcuffs;Ammo crate"});
-
+		}, {"RPG-7", "Glock", "Hacking Device", "Radio Transceiver", "M9", "M69", "Compact First Aid Kit;Heavy Ballistic Helmet;Heavy Ballistic Vest;Handcuffs;Ammo crate"});
+		
 		Role@ ChaosCom = Role(ROLE_CHAOS_COMMANDER, "混沌分裂者 队长", CATEGORY_INMATE, PlayerModel(CHAOS_MODEL), Color(26, 64, 1), "寻找并保护 D 级人员。逮捕或击毙研究人员。指挥你的下属。",
 		{ 
 			Spawnpoint(vector3(frand(-4000.0, -4500.0), -1185, frand(6300.0, 5300.0)), 0.0, -90.0, gate_a),
@@ -503,7 +509,7 @@ namespace Roles
 			Spawnpoint(vector3(frand(-4000.0, -4500.0), 78, frand(10400.0, 11200.0)), 0.0, 180.0, gate_a_b),
 			Spawnpoint(vector3(frand(-4000.0, -4500.0), 78, frand(10400.0, 11200.0)), 0.0, 180.0, gate_a_b),
 			Spawnpoint(vector3(frand(-4000.0, -4500.0), 78, frand(10400.0, 11200.0)), 0.0, 180.0, gate_a_b)
-		}, {"SR-556", "Glock", "Hacking Device", "Radio Transceiver", "Compact First Aid Kit;Ballistic Helmet;Heavy Ballistic Vest;Handcuffs;Ammo crate"});
+		}, {"SR-556", "Glock", "Hacking Device", "Radio Transceiver", "M9", "M69", "EMP", "Compact First Aid Kit;Ballistic Helmet;Heavy Ballistic Vest;Handcuffs;Ammo crate"});
 		
 		Role@ GOC = Role(ROLE_GOC, "全球超自然联盟 (GOC)", CATEGORY_GOC, PlayerModel(GOC_MODEL, {GOC_TEXTURE}), Color(89, 148, 229), "击毙设施里的所有人",
 		{ 
@@ -521,14 +527,14 @@ namespace Roles
 			Spawnpoint(vector3(frand(-4437.0, -4000.0), 1320, frand(6200.0, 6800.0)), 0.0, -90.0, gate_a_b),
 			Spawnpoint(vector3(frand(-4437.0, -4000.0), 1320, frand(6200.0, 6800.0)), 0.0, -90.0, gate_a_b),
 			Spawnpoint(vector3(frand(-4437.0, -4000.0), 1320, frand(6200.0, 6800.0)), 0.0, -90.0, gate_a_b)
-		}, {"M4A1", "M60", "Key Card Omni", "Radio Transceiver", "Handcuffs;Compact First Aid Kit;Compact First Aid Kit;Ballistic Helmet;Heavy Ballistic Vest;Ammo crate"});
+		}, {"M4A1", "M60", "Key Card Omni", "Radio Transceiver", "M9", "M69", "Handcuffs;Compact First Aid Kit;Compact First Aid Kit;Ballistic Helmet;Heavy Ballistic Vest;Ammo crate"});
 		
 		Role@ scp173 = Role(ROLE_SCP_173, "SCP-173", CATEGORY_ANOMALY, PlayerModel(SCP_173_MODEL), Color(200, 0, 0), "杀死所有人。等待 45 秒后开始。",
 		{
 			Spawnpoint(vector3(0, 78, 0), 0.0, 0.0, cont1_173)
 		}, {}, true, 0.0, 12000, 1, true);
 		
-		Role@ scp049 = Role(ROLE_SCP_049, "SCP-049", CATEGORY_ANOMALY, PlayerModel(SCP_049_MODEL), Color(200, 0, 0), "“治疗”所有人。等待 45 秒后开始。",
+		Role@ scp049 = Role(ROLE_SCP_049, "SCP-049", CATEGORY_ANOMALY, PlayerModel(SCP_049_MODEL), Color(200, 0, 0), "治疗所有人。等待 45 秒后开始。",
 		{
 			Spawnpoint(vector3(0, 83, 597), 0.0, 0.0, world.GetRoomByIdentifier(r_cont2_049))
 		}, {}, true, 0.0, 10000, 8, true);
@@ -563,19 +569,19 @@ namespace Roles
 		
 		Role@ scp457 = Role(ROLE_SCP_457, "SCP-457", CATEGORY_ANOMALY, PlayerModel(SCP_457_MODEL, {CORPSE_CLASS_D_TEXTURE}), Color(200, 0, 0), "杀死所有人。等待 45 秒后开始。",
 		{
-			Spawnpoint(vector3(8198.9, -4950.6, 1574.5), 0.0, -128.0, world.GetRoomByIdentifier(r_cont2_457))
+			Spawnpoint(vector3(8062.9, -12661.6, 1277.5), 0.0, -128.0, world.GetRoomByIdentifier(r_cont2_457))
 		}, {}, true, 4.0, 4000, 1.5, true);
-
+		
 		Role@ scp0492 = Role(ROLE_SCP_0492, "SCP-049-2", CATEGORY_ANOMALY, PlayerModel(ZOMBIE_MODEL, {CLASS_D_ZOMBIE_TEXTURE}), Color(200, 0, 0), "杀死所有人。听从 SCP-049 的指挥。", {}, {}, false, 1.0, 250, 0.75, false);
 		Role@ scp0492_guard = Role(ROLE_SCP_0492_GUARD, "SCP-049-2", CATEGORY_ANOMALY, PlayerModel(ZOMBIE_GUARD_MODEL), Color(200, 0, 0), "杀死所有人。听从 SCP-049 的指挥。", {}, {}, false, 1.0, 250, 0.75, false);
-		Role@ scp035 = Role(ROLE_SCP_035, "SCP-035", CATEGORY_ANOMALY, PlayerModel(), Color(200, 0, 0), "Kill everyone.", {}, {}, false, 1.0, 500, 0.0, false);
+		Role@ scp035 = Role(ROLE_SCP_035, "SCP-035", CATEGORY_ANOMALY, PlayerModel(), Color(200, 0, 0), "杀死所有人。", {}, {}, false, 1.0, 500, 0.0, false);
 		
 		Role@ scp999 = Role(ROLE_SCP_999, "SCP-999", CATEGORY_ANOMALYSTALEMATE, PlayerModel(SCP_999_MODEL), Color(200, 50, 50), "治疗所有你看着顺眼的人",
 		{
 			Spawnpoint(vector3(0, 80.0, 0), 0.0, 0.0, world.GetRoomByIdentifier(r_room2_office))
 		}, {}, false, 0.0, 3750, 8.0, true);
 		
-		Role@ Ghost = Role(ROLE_GHOST, "鬼魂", CATEGORY_STALEMATE, PlayerModel(CLASS_D_MODEL), Color(212,113,0), "说的道理~", {Spawnpoint(vector3(-2874.0, 470, 9366.3), 0.0, -90.0, cont1_173)}, {}, false, 1.0, 20000, 0.0, true);
+		Role@ Ghost = Role(ROLE_GHOST, "Ghost", CATEGORY_STALEMATE, PlayerModel(CLASS_D_MODEL), Color(212,113,0), "", {Spawnpoint(vector3(-2874.0, 470, 9366.3), 0.0, -90.0, cont1_173)}, {}, false, 1.0, 20000, 0.0, true);
 		
 		ClassD.SetGenerationFactor(8);
 		Janitor.SetGenerationFactor(1.9);
@@ -619,6 +625,7 @@ namespace Roles
 		scp939.AddIdleSound("SFX\\SCP\\939\\0Lure8.ogg");
 		scp939.AddIdleSound("SFX\\SCP\\939\\0Lure9.ogg");
 		scp939.SetIdleSoundTime(25.0);
+		scp939.AddPostEffect("GFX\\Shaders\\Custom\\SCP939.fx");
 
 		scp106.AddIdleSound("SFX\\SCP\\106\\Corrosion0.ogg");
 		scp106.AddIdleSound("SFX\\SCP\\106\\Corrosion1.ogg");
@@ -687,8 +694,8 @@ namespace Roles
 				if((roles[t].category == roles[i].category || roles[t].category == CATEGORY_STALEMATE)
 				|| (roles[i].category == CATEGORY_ANOMALY && roles[t].category == CATEGORY_ANOMALYSTALEMATE)) roles[i].SetFriend(roles[t]);
 			
-				if(roles[i].name.findFirst("混沌分裂者") >= 0 && roles[t].name.findFirst("混沌分裂者") >= 0) roles[i].SetRelative(roles[t]);
-				if(roles[i].name.findFirst("机动特遣队") >= 0 && roles[t].name.findFirst("机动特遣队") >= 0) roles[i].SetRelative(roles[t]);
+				if(roles[i].name.findFirst("Chaos Insurgency") >= 0 && roles[t].name.findFirst("Chaos Insurgency") >= 0) roles[i].SetRelative(roles[t]);
+				if(roles[i].name.findFirst("Mobile Task Force") >= 0 && roles[t].name.findFirst("Mobile Task Force") >= 0) roles[i].SetRelative(roles[t]);
 			}
 		}
 		
@@ -700,11 +707,11 @@ namespace Roles
 			}
 		}
 		
-		AddCategory(Category(CATEGORY_STALEMATE, "陷入僵局", Color(200, 200, 200)));
-		AddCategory(Category(CATEGORY_INMATE, "D 级和" + Color(26, 64, 1).GetFormat() + "混沌分裂者", Color(212, 113, 0)));
-		AddCategory(Category(CATEGORY_STAFF, "研究员", Color(200, 200, 200)));
-		AddCategory(Category(CATEGORY_SECURITY, "保安", Color(47, 80, 255)));
-		AddCategory(Category(CATEGORY_ANOMALY, "SCP", Color(200, 0, 0)));
+		AddCategory(Category(CATEGORY_STALEMATE, "Stalemate", Color(200, 200, 200)));
+		AddCategory(Category(CATEGORY_INMATE, "Class D and " + Color(26, 64, 1).GetFormat() + "Chaos", Color(212, 113, 0)));
+		AddCategory(Category(CATEGORY_STAFF, "Researchers", Color(200, 200, 200)));
+		AddCategory(Category(CATEGORY_SECURITY, "Security", Color(47, 80, 255)));
+		AddCategory(Category(CATEGORY_ANOMALY, "SCPs", Color(200, 0, 0)));
 		AddCategory(Category(CATEGORY_GOC, "GOC", Color(89, 148, 229)));
 		
 		AddEscapeSection(EscapeSection(vector3(2678.9, -753.2, 5404.0), gate_b, CATEGORY_STAFF, {Scientist, ClassD, Janitor}, MTF));

@@ -1,6 +1,6 @@
 #include "include/uerm.as"
 
-const uint64 DEFAULT_ADMIN = 76561198175577305;
+const uint64 DEFAULT_ADMIN = 0;
 
 // Admin panel For Breach Mode
 namespace AdminPanel
@@ -504,7 +504,7 @@ namespace AdminPanel
 						p.ShowDialog(DIALOG_TYPE_MESSAGE, TeleportEveryone, "将所有人传送到此处", "你确定要将所有人传送至此处吗？", "确认", "取消");
 						break;
 					case 1:
-						p.ShowDialog(DIALOG_TYPE_INPUT, TeleportPTOP, "n将玩家传送到玩家处", "输入玩家编号（例如[1 2]）", "确认", "取消");
+						p.ShowDialog(DIALOG_TYPE_INPUT, TeleportPTOP, "将玩家传送到玩家处", "输入玩家编号（例如[1 2]）", "确认", "取消");
 						break;
 					case 2:
 						p.ShowDialog(DIALOG_TYPE_INPUT, Unban, "解封玩家", "输入 IP 或 SteamID", "解封", "取消");
@@ -648,7 +648,7 @@ namespace AdminPanel
 			void RestartServer(Player p, bool result, string input, int item)
 			{
 				if(!result) { ShowControl(p); return; }
-				Round::End();
+				server.Restart();
 			}
 		}
 		

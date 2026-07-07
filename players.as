@@ -15,6 +15,7 @@ class info_Player
 	GUIElement RoleInfo;
 	GUIElement hitElement;
 	GUIElement cuffElement;
+	array<GUIElement> postEffects;
 	int roleTimer;
 	int logicTimer;
 	int animTimer;
@@ -162,6 +163,10 @@ void SetPlayerRole(Player p, Role@ targetRole, int texture = -1)
 		playerInfo.RoleInfo.SetText("&colr[" + targetRole.color.R() + " " + targetRole.color.G() + " " + targetRole.color.B() + "]" + targetRole.name);
 		p.SetGodmode(targetRole.godmode);
 		
+		for(int i = 0; i < targetRole.postEffects.size(); i++) {
+			playerInfo.postEffects.push_back(graphics.CreatePostEffect(p, targetRole.postEffects[i]));
+		}
+		
 		p.SetPositionBounds(NULL);
 	}
 }
@@ -196,6 +201,11 @@ void NullPlayerStats(Player p)
 		}
 		p.SetSpeedMultiplier(1.0);
 		playerInfo.hasGUI = false;
+	}
+	
+	for(int i = playerInfo.postEffects.size() - 1; i >= 0; i--) {
+		playerInfo.postEffects[i].Remove();
+		playerInfo.postEffects.removeAt(i);
 	}
 }
 
@@ -297,9 +307,10 @@ void UpdatePlayerRole(Player p)
 						playerInfo.triggered = true;
 					}
 					
-					playerInfo.triggeredPlayers[dest.GetIndex()] = graphics.CreateRect(p, 0, 0, 0.012, 0.022);
+					playerInfo.triggeredPlayers[dest.GetIndex()] = graphics.CreateImage(p, "GFX\\HUD\\sprint_icon.png", 0, 0, 0.015, 0.015);
 					playerInfo.triggeredPlayers[dest.GetIndex()].SetColor(255, 0, 0);
 					playerInfo.triggeredPlayers[dest.GetIndex()].SetAttach(dest);
+					playerInfo.triggeredPlayers[dest.GetIndex()].SetAspect(true);
 					playerInfo.hasGUI = true;
 					audio.PlaySoundForPlayer(dest, "SFX\\SCP\\096\\Triggered.ogg");
 				}
@@ -338,11 +349,13 @@ void UpdatePlayerRole(Player p)
 						playerInfo.soundTimer = 10.0;
 					}
 					
-					for(int i = 0; i < MAX_DOORS; i++) {
-						Door d = world.GetDoor(i);
-						if(d != NULL && d.GetEntity().DistanceSquared(p.GetEntity()) <= 2.5 && d.GetLockState() == 0 && !d.IsOpened()) {
-							d.SetOpen(true);
-							break;
+					if(p.GetAnimation() == PLAYER_MODEL_ANIMATION_RUN_ARMED_PISTOL) {
+						for(int i = 0; i < MAX_DOORS; i++) {
+							Door d = world.GetDoor(i);
+							if(d != NULL && d.GetEntity().DistanceSquared(p.GetEntity()) <= 3.5 && d.GetLockState() == 0 && !d.IsOpened()) {
+								d.BreakDoor(p.GetEntity().PositionX(),p.GetEntity().PositionY(),p.GetEntity().PositionZ());
+								break;
+							}
 						}
 					}
 				}
@@ -465,18 +478,6 @@ string GetPlayerStatus(Player p)
 	float maxhealth = 8.0 / multiplier;
 	float delta = 1.0f - (min(p.GetInjuries(), 8.0) / 8.0);
 	return "&colr[200 30 30]" + int(maxhealth * 12.5 * delta) + " HP";
-	/*float bloodloss = p.GetBloodloss();
-	
-	if(bloodloss > 20.0 && injuries < 4.0) return "&colr[255 100 0]Bad";
-	if(bloodloss > 60.0) return "&colr[255 0 0]Half-dead";
-	
-	if(injuries <= 0.0) return "&colr[0 255 0]Fine";
-	if(injuries > 0.0 && injuries < 1.0) return "&colr[130 255 0]Quite well";
-	if(injuries >= 1.0 && injuries < 2.0) return "&colr[230 255 0]Well";
-	if(injuries >= 2.0 && injuries < 4.0) return "&colr[255 100 0]Bad";
-	if(injuries >= 4.0 && injuries < 6.0) return "&colr[255 50 0]Very bad";
-	if(injuries >= 6.0 && injuries <= 8.0) return "&colr[255 0 0]Half-dead";
-	return "&colr[0 255 0]Fine";*/
 }
 
 void SetPlayerInterval(Player p, float time)
@@ -512,7 +513,7 @@ void SetProximityBlinking(Player p, float time)
 	}
 }
 
-bool IsPlayerFriend(Player src, Player dest, Role@ tmp = null)
+bool IsPlayerFriend(Player src, Player dest)
 {
 	info_Player@ playerInfosrc = GetPlayerInfo(src);
 	info_Player@ playerInfodest = GetPlayerInfo(dest);
@@ -520,7 +521,7 @@ bool IsPlayerFriend(Player src, Player dest, Role@ tmp = null)
 	return playerInfosrc.pClass.IsAFriend(playerInfodest.pClass);
 }
 
-bool IsPlayerFriend(Player src, Role@ role, Role@ tmp = null)
+bool IsPlayerFriend(Player src, Role@ role)
 {
 	info_Player@ playerInfosrc = GetPlayerInfo(src);
 	if(@playerInfosrc.pClass == null) return false;
@@ -584,7 +585,7 @@ namespace PlayerTimers
 		
 		UpdatePlayerRole(p);
 		if(@playerInfo.pClass != null) {
-			playerInfo.RoleInfo.SetText(playerInfo.pClass.GetFormatColor() + playerInfo.pClass.name + "&r[] 状态：" + GetPlayerStatus(p));
+			playerInfo.RoleInfo.SetText(playerInfo.pClass.GetFormatColor() + playerInfo.pClass.name + ".&r[] 状态：" + GetPlayerStatus(p));
 		}
 		else playerInfo.RoleInfo.SetText("");
 		
@@ -731,9 +732,10 @@ namespace PlayerTimers
 					}
 				}
 
-				for(int i = 1; i <= MAX_ITEMS; i++) {
-					Items it = world.GetItem(i);
-					if(it != NULL && it.GetEntity().DistanceSquared(p.GetEntity()) <= 4.0 && it.GetPicker() == NULL) {
+				for(auto iter = Items::Iterator(); iter != NULL; iter++)
+				{
+					Items it = iter.Get();
+					if(it.GetEntity().DistanceSquared(p.GetEntity()) <= 4.0 && it.GetPicker() == NULL && it.IsWeapon()) {
 						p.GetHead().Point(it.GetEntity());
 						p.SetRotation(p.GetHead().Pitch(true), p.GetHead().Yaw(true));
 						it.SetPicker(p);
@@ -826,7 +828,7 @@ namespace PlayerTimers
 		GetPlayerInfo(p).cuffElement = NULL;
 		gui.Remove();
 		
-		if(hit == NULL || p.GetEntity().Distance(hit.GetEntity()) > 1.5)
+		if(hit == NULL || p.GetEntity().Distance(hit.GetEntity()) > 1.5 || hit.IsDead())
 		{
 			p.SendMessage("你离那名玩家太远了");
 			return;
@@ -868,7 +870,7 @@ namespace PlayerTimers
 		
 		if(p.GetAttach(ATTACH_WEAPON) != WEAPON_CUFFS_ATTACHMODEL) return;
 		
-		if(hit == NULL || p.GetEntity().Distance(hit.GetEntity()) > 1.5)
+		if(hit == NULL || p.GetEntity().Distance(hit.GetEntity()) > 1.5 || hit.IsDead())
 		{
 			p.SendMessage("你离那名玩家太远了");
 			return;
@@ -1281,6 +1283,7 @@ namespace PlayerCallbacks
 	}
 	bool OnShellDamagePlayer(Shell shell, Player dest, float damage)
 	{
+		if(shell.GetShooter() == NULL || (IsPlayerFriend(shell.GetShooter(), dest) && !Round::GetSettings().friendlyfire)) return false;
 		info_Player@ destInfo = GetPlayerInfo(dest);
 		damage *= (@destInfo.pClass != null) ? destInfo.pClass.damagemultiplier : 1.0;
 		dest.SetInjuries(dest.GetInjuries() + damage);
